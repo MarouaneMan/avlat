@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="60" y="18" font-weight="bold"><tspan>Browser → EasyEffects → Bluetooth headset</tspan> — delta = audio − video (ms), median 161.4 ms, n=28</text>
+<line x1="60" x2="880" y1="295.8" y2="295.8" stroke="#888"/>
+<text x="54" y="295.8" text-anchor="end" dy="4">-0</text>
+<line x1="60" x2="880" y1="237.1" y2="237.1" stroke="#e5e5e5"/>
+<text x="54" y="237.1" text-anchor="end" dy="4">50</text>
+<line x1="60" x2="880" y1="178.3" y2="178.3" stroke="#e5e5e5"/>
+<text x="54" y="178.3" text-anchor="end" dy="4">100</text>
+<line x1="60" x2="880" y1="119.6" y2="119.6" stroke="#e5e5e5"/>
+<text x="54" y="119.6" text-anchor="end" dy="4">150</text>
+<line x1="60" x2="880" y1="60.8" y2="60.8" stroke="#e5e5e5"/>
+<text x="54" y="60.8" text-anchor="end" dy="4">200</text>
+<text x="203.9" y="338" text-anchor="middle">5 s</text>
+<text x="355.4" y="338" text-anchor="middle">10 s</text>
+<text x="507.0" y="338" text-anchor="middle">15 s</text>
+<text x="658.5" y="338" text-anchor="middle">20 s</text>
+<text x="810.0" y="338" text-anchor="middle">25 s</text>
+<line x1="60" x2="880" y1="106.1" y2="106.1" stroke="#d33" stroke-dasharray="6 4"/>
+<circle cx="60.0" cy="54.2" r="3.5" fill="#2563eb"><title>#1 t=0.252 s delta=205.7 ms</title></circle>
+<circle cx="90.8" cy="74.9" r="3.5" fill="#2563eb"><title>#2 t=1.270 s delta=188.0 ms</title></circle>
+<circle cx="121.2" cy="74.9" r="3.5" fill="#2563eb"><title>#3 t=2.271 s delta=188.0 ms</title></circle>
+<circle cx="151.5" cy="76.5" r="3.5" fill="#2563eb"><title>#4 t=3.272 s delta=186.6 ms</title></circle>
+<circle cx="181.8" cy="77.5" r="3.5" fill="#2563eb"><title>#5 t=4.272 s delta=185.8 ms</title></circle>
+<circle cx="212.7" cy="98.3" r="3.5" fill="#2563eb"><title>#6 t=5.290 s delta=168.1 ms</title></circle>
+<circle cx="243.0" cy="99.0" r="3.5" fill="#2563eb"><title>#7 t=6.291 s delta=167.5 ms</title></circle>
+<circle cx="273.3" cy="100.0" r="3.5" fill="#2563eb"><title>#8 t=7.291 s delta=166.7 ms</title></circle>
+<circle cx="303.7" cy="101.5" r="3.5" fill="#2563eb"><title>#9 t=8.293 s delta=165.3 ms</title></circle>
+<circle cx="334.0" cy="102.4" r="3.5" fill="#2563eb"><title>#10 t=9.293 s delta=164.6 ms</title></circle>
+<circle cx="364.3" cy="103.0" r="3.5" fill="#2563eb"><title>#11 t=10.294 s delta=164.1 ms</title></circle>
+<circle cx="394.7" cy="104.5" r="3.5" fill="#2563eb"><title>#12 t=11.295 s delta=162.8 ms</title></circle>
+<circle cx="425.0" cy="105.5" r="3.5" fill="#2563eb"><title>#13 t=12.296 s delta=162.0 ms</title></circle>
+<circle cx="455.4" cy="106.8" r="3.5" fill="#2563eb"><title>#14 t=13.297 s delta=160.9 ms</title></circle>
+<circle cx="485.7" cy="106.9" r="3.5" fill="#2563eb"><title>#15 t=14.297 s delta=160.8 ms</title></circle>
+<circle cx="516.5" cy="128.4" r="3.5" fill="#2563eb"><title>#16 t=15.315 s delta=142.5 ms</title></circle>
+<circle cx="546.8" cy="129.0" r="3.5" fill="#2563eb"><title>#17 t=16.316 s delta=142.0 ms</title></circle>
+<circle cx="577.2" cy="130.6" r="3.5" fill="#2563eb"><title>#18 t=17.317 s delta=140.6 ms</title></circle>
+<circle cx="607.5" cy="130.5" r="3.5" fill="#2563eb"><title>#19 t=18.317 s delta=140.7 ms</title></circle>
+<circle cx="637.8" cy="132.5" r="3.5" fill="#2563eb"><title>#20 t=19.318 s delta=139.0 ms</title></circle>
+<circle cx="668.2" cy="133.9" r="3.5" fill="#2563eb"><title>#21 t=20.319 s delta=137.8 ms</title></circle>
+<circle cx="698.5" cy="134.5" r="3.5" fill="#2563eb"><title>#22 t=21.320 s delta=137.3 ms</title></circle>
+<circle cx="728.8" cy="135.0" r="3.5" fill="#2563eb"><title>#23 t=22.321 s delta=136.8 ms</title></circle>
+<circle cx="759.2" cy="136.5" r="3.5" fill="#2563eb"><title>#24 t=23.322 s delta=135.6 ms</title></circle>
+<circle cx="789.5" cy="138.0" r="3.5" fill="#2563eb"><title>#25 t=24.323 s delta=134.4 ms</title></circle>
+<circle cx="818.8" cy="99.4" r="3.5" fill="#2563eb"><title>#26 t=25.290 s delta=167.1 ms</title></circle>
+<circle cx="849.7" cy="119.7" r="3.5" fill="#2563eb"><title>#27 t=26.308 s delta=149.9 ms</title></circle>
+<circle cx="880.0" cy="121.1" r="3.5" fill="#2563eb"><title>#28 t=27.308 s delta=148.7 ms</title></circle>
+</svg>

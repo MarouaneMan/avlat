@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>avlat</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 16px/1.3 monospace; }
+  /* neutral grey page in both modes: the only green area is the video / the flash box */
+  body { background: #808080; }
+  #info { position: fixed; top: 8px; left: 8px; background: #222; color: #eee; padding: 6px 10px;
+          white-space: pre; z-index: 2; font-size: 13px; }
+  #start { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 3;
+           font: bold 28px monospace; padding: 16px 40px; cursor: pointer; }
+  #start:disabled { cursor: wait; }
+  #stop { position: fixed; top: 8px; right: 8px; z-index: 3; font: bold 16px monospace; padding: 6px 16px;
+          cursor: pointer; display: none; }
+  /* html mode flash box: same size and place as the video */
+  #flash { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+           width: min(85vw, calc(85vh * 16 / 9)); aspect-ratio: 16 / 9; background: #00FF00; }
+  video { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+          width: 85vw; height: 85vh; object-fit: contain; background: #808080; }
+</style>
+</head>
+<body>
+<div id="info">loading…</div>
+<button id="start" disabled>Start</button>
+<button id="stop">Stop</button>
+<script>
+"use strict";
+const params = new URLSearchParams(location.search);
+const mode = params.get("mode") === "video" ? "video" : "html";
+const label = params.get("label") || "";
+document.body.className = mode;
+
+const info = document.getElementById("info");
+const startBtn = document.getElementById("start");
+const stopBtn = document.getElementById("stop");
+// Stop = reload: aborts the run (video or html loop) and goes back to the Start button.
+stopBtn.addEventListener("click", () => location.reload());
+let ctx = null, S = null, state = "loading", eventNo = 0, condMsg = "";
+
+function render() {
+  const lat = v => (v === undefined ? "n/a" : (v * 1000).toFixed(1) + " ms");
+  info.textContent =
+    `avlat  mode=${mode}  label=${label || "-"}  state=${state}  event=${eventNo}/${S ? S.NumEvents : "?"}\n` +
+    `${navigator.userAgent}\n` +
+    `AudioContext: sampleRate=${ctx ? ctx.sampleRate : "-"}  baseLatency=${lat(ctx && ctx.baseLatency)}` +
+    `  outputLatency=${lat(ctx && ctx.outputLatency)}` +
+    (condMsg ? "\n" + condMsg : "");
+}
+setInterval(render, 250); // outputLatency can change once audio is flowing
+
+async function init() {
+  S = await (await fetch("/stim.json")).json();
+  if (mode === "video") {
+    const v = document.createElement("video");
+    v.id = "v"; v.src = "/test.webm"; v.preload = "auto"; v.playsInline = true;
+    v.addEventListener("canplaythrough", () => { if (state === "loading") ready(); }, { once: true });
+    v.addEventListener("ended", () => { state = "done"; render(); });
+    v.addEventListener("error", () => { state = "video error: " + (v.error && v.error.message); render(); });
+    document.body.appendChild(v);
+  } else {
+    const f = document.createElement("div");
+    f.id = "flash";
+    document.body.appendChild(f);
+    ready();
+  }
+}
+
+function ready() { state = "ready"; startBtn.disabled = false; render(); }
+
+startBtn.addEventListener("click", async () => {
+  startBtn.style.display = "none";
+  stopBtn.style.display = "block";
+  // One AudioContext in both modes: needed for the beeps in html mode, and to show what the
+  // browser reports as output latency in video mode too.
+  ctx = new AudioContext();
+  await ctx.resume();
+  state = "running"; render();
+  setTimeout(saveRunInfo, 5000); // sound is playing by then, so the stream shows up in snapshots
+  if (mode === "video") runVideo(); else runHtml();
+});
+
+async function saveRunInfo() {
+  const r = x => (x === undefined ? null : Math.round(x * 1e4) / 10); // s → ms, 0.1 ms
+  const info = { label, mode, userAgent: navigator.userAgent, sampleRate: ctx.sampleRate,
+    baseLatencyMs: r(ctx.baseLatency), outputLatencyMs: r(ctx.outputLatency),
+    screen: `${screen.width}x${screen.height} dpr=${devicePixelRatio}`, url: location.href };
+  try {
+    const res = await fetch("/run-info", { method: "POST", body: JSON.stringify(info) });
+    condMsg = res.ok ? "run info saved: " + (await res.json()).file : "run info: " + await res.text();
+  } catch (e) { condMsg = "run info: " + e; }
+  render();
+}
+
+function runVideo() {
+  const v = document.getElementById("v");
+  // Event counter for the info box only; the analyzer uses the recording, not this.
+  v.addEventListener("timeupdate", () => {
+    const t = v.currentTime * 1000 - S.FirstEventMs;
+    eventNo = t < 0 ? 0 : Math.min(S.NumEvents, Math.floor(t / S.PeriodMs) + 1);
+  });
+  v.play().catch(e => { state = "play() failed: " + e; render(); });
+}
+
+// html mode: flash and beep are triggered in the same rAF callback, with no compensation,
+// so the result is the browser's raw audio output latency vs. its display latency.
+function runHtml() {
+  const t0 = performance.now();
+  let next = 0;            // index of the next event
+  let flashUntil = -1;     // performance.now() time when the current flash ends
+  const box = document.getElementById("flash");
+  function beep() {
+    const osc = new OscillatorNode(ctx, { type: "sine", frequency: S.BeepHz });
+    const gain = new GainNode(ctx, { gain: 0.5 });
+    osc.connect(gain).connect(ctx.destination);
+    const t = ctx.currentTime;
+    osc.start(t);
+    osc.stop(t + S.BeepMs / 1000);
+  }
+  function frame(now) {
+    if (flashUntil >= 0 && now >= flashUntil) {
+      box.style.background = S.Green;
+      flashUntil = -1;
+      if (next >= S.NumEvents) { state = "done"; render(); return; }
+    }
+    if (next < S.NumEvents && now - t0 >= S.FirstEventMs + next * S.PeriodMs) {
+      box.style.background = S.Pink;
+      beep();
+      flashUntil = now + S.FlashMs;
+      eventNo = ++next;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+init().catch(e => { state = "init error: " + e; render(); });
+render();
+</script>
+</body>
+</html>
